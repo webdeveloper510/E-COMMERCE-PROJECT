@@ -1,0 +1,102 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+		<title>Document</title>
+		<style>
+		@page{
+			size:"A4";
+			margin:2.5cm 1.5cm 3.5cm 1.5cm;
+		}
+			.summary {
+				font-size: 28px;
+			}
+
+			table {
+			  font-family: arial, sans-serif;
+			  border-collapse: collapse;
+			  width: 100%;
+			}
+			
+			td, th {
+			  border: 1px solid #dddddd;
+			  text-align: left;
+			  padding: 8px;
+			}
+			
+			tr:nth-child(even) {
+			  background-color: #dddddd;
+			}
+			</style>
+	</head>
+	<body>
+	    <div class="card">
+		<div class="card-body mx-4">
+		<div class="container">
+			<div class="row"><img src="http://13.210.246.45:8000/media/Logo/frame-art.png" height="50px" width="60px"></div>
+			<div class="row">
+				{% for x in order_details %}
+				<p style="font-size:12px;">
+				    <b>Bill To:</b><br>
+					{{x.name}}<br>
+					{{x.street_address}}<br>
+					{{x.apartment}}<br>
+					{{x.city}}, {{x.state}}</p>	
+					
+			</div>			
+			<p class="my-5" style="font-size: 22px; margin-top:26px; margin-bottom:-120px; text-align: center;"><i>Payment Receipt From Frame-Art</i></p>
+			<p class="my-5" style="font-size: 15px; text-align: center; margin-top: 0px; margin-bottom:-5px;">Receipt #{{receipt_id}}</p>
+			<p class="my-5" style="font-size: 15px; text-align: center; margin-top:-15px;"><b>Order id:</b> #{{order_id}}</p>
+				
+			<table>
+			<tr>
+				<th>Amount Paid</th>
+				<th>Date Paid</th>
+				<th>Payment Method</th>
+			</tr>
+			<tr>
+				<td>${{x.total}}</td>
+				<td>{{date}}</td>
+				<td>Stripe</td>
+			</tr>
+			</table>
+			<div class="row">
+			<p style="font-size:12px; text-align:left; margin-top:30px; margin-bottom:-70px;">Description</p>
+			<hr>
+			</div>
+			
+			<table>
+			  <tr>
+				<th style="width:400px;">Product</th>
+				<th>Quantity</th>
+				<th>Price</th>
+			  </tr>
+					  {% for i in item %}
+			  <tr>
+				<td>{{i.product_name}}</td>
+				<td>{{i.quantity}}</td>
+				<td>${{i.price}}</td>
+			  </tr>
+					  {% endfor %}
+			  <tr>
+				<td colspan="3" style="text-align:right; font-size:12px; font-weight:bold; padding-right:60px;">Total: ${{x.total}}</p> </td>
+			  </tr>
+			  </table>
+			<hr>
+			</div>
+			<div class="text-left" style="margin-top: 50px; text-align:center; font-size:15px;">
+			<p class="text-left">If you have any questions, contact us at <u>test@gmail.com</u> or call at <u>+1 202-555-0153</u>.	
+			</p>
+			</div>
+	
+		</div>
+		</div>
+	</div>
+	{% endfor %}
+	</body>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+</html>
